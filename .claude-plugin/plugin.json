@@ -3,8 +3,8 @@
   "version": "2.0.2",
   "description": "Structured PHP edits for coding agents: named selectors, hash-guarded batches, format preservation and explicit validation results.",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de/"
   },
   "homepage": "https://netresearch.github.io/claude-code-marketplace/en/skills/php-structured-edit/",
   "repository": "https://github.com/netresearch/php-ast-edit-skill",
