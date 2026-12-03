@@ -2,7 +2,7 @@
 
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 declare (strict_types=1);
 /*
@@ -58,7 +58,7 @@ return (new PhpCsFixer\Config())
             // Every PHP file carries its licence and copyright notice; `php-cs-fixer fix` adds a missing one,
             // so the Formatting gate fails on a new file without it.
             'header_comment' => [
-                'header' => "SPDX-License-Identifier: MIT\nSPDX-FileCopyrightText: Netresearch DTT GmbH",
+                'header' => "SPDX-License-Identifier: MIT\nSPDX-FileCopyrightText: Lufox Digital GmbH",
                 'comment_type' => 'comment',
                 'location' => 'after_open',
                 'separate' => 'both',

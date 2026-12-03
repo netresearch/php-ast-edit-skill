@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # php-ast-edit — AST-based PHP edits for coding agents
 
@@ -284,7 +284,7 @@ In CI, every push and pull request runs `bash tests/run.sh --runtime-only` on PH
 
 ### Governance and policies
 
-This repository follows the Netresearch organisation policies:
+This repository follows the Lufox organisation policies:
 
 - [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
 - [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
@@ -311,4 +311,4 @@ the corresponding release process.
 
 Project code, including benchmark tooling, workflows and executable tests: [MIT](LICENSE-MIT). Documentation and skill content: [CC-BY-SA-4.0](LICENSE-CC-BY-SA-4.0). Public TYPO3 extension source and encoded reference source in the benchmark evidence retain **GPL-2.0-or-later**, with original notices and license copies in the evidence bundle.
 
-Developed and maintained by [Netresearch DTT GmbH](https://www.netresearch.de/).
+Copyright (c) 2026 [Lufox Digital GmbH](https://www.lufox.de/)
