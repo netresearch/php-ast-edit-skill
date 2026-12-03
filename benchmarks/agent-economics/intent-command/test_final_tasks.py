@@ -83,7 +83,7 @@ class FinalTaskTests(unittest.TestCase):
             base = Path(name)
             manifest_path = base / "controller/benchmarks/tasks.json"
             runner.save(manifest_path, final_tasks.manifest())
-            agent_benchmark.TASKS = manifest_path
+            agent_benchmark.TASKS = manifest_path  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
             try:
                 for row in final_tasks.manifest()["tasks"]:
                     with self.subTest(task=row["id"]):
@@ -162,7 +162,7 @@ class FinalTaskTests(unittest.TestCase):
                         finally:
                             collateral.write_text(original)
             finally:
-                agent_benchmark.TASKS = previous_tasks
+                agent_benchmark.TASKS = previous_tasks  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
 
 
 if __name__ == "__main__":

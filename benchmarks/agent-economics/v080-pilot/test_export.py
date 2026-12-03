@@ -12,6 +12,8 @@ from pathlib import Path
 SPEC = importlib.util.spec_from_file_location(
     "pilot_export", Path(__file__).with_name("export.py")
 )
+assert SPEC is not None
+assert SPEC.loader is not None
 exporter = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(exporter)
 

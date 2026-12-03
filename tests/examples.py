@@ -47,7 +47,8 @@ def documents():
     for path, pattern, fixtures in SOURCES:
         text = path.read_text()
         match = re.search(pattern, text, re.DOTALL)
-        if not check(match is not None, f"{path.name}: no apply document found"):
+        if match is None:
+            check(False, f"{path.name}: no apply document found")
             continue
         try:
             document = json.loads(match.group(1))
@@ -69,10 +70,8 @@ def conditional_mode():
     match = re.search(
         r'Use `"report":"([a-z]+)"` when a declared check', SKILL.read_text()
     )
-    if not check(
-        match is not None,
-        'SKILL.md no longer names the case report:"agent" is for',
-    ):
+    if match is None:
+        check(False, 'SKILL.md no longer names the case report:"agent" is for')
         return None
     return match.group(1)
 

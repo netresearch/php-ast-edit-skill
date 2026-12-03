@@ -1,0 +1,1 @@
+- The Python benchmark and test scripts pass `ty check` with zero diagnostics. `ty.toml` adds `benchmarks/agent-economics/efficiency` as an import root, and the fixes narrow optional values and annotate dictionaries the checker inferred too narrowly; behaviour is unchanged.

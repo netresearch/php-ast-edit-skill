@@ -1,0 +1,4 @@
+[environment]
+# Benchmark scripts and tests put this directory on sys.path at run time to
+# import runner and native; ty needs it as a search path to resolve them.
+extra-paths = ["benchmarks/agent-economics/efficiency"]

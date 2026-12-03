@@ -12,6 +12,7 @@ import sys
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
+from typing import Any
 
 import unchanged_compare as metrics
 
@@ -98,7 +99,7 @@ def task_result(task, rows):
         arm: {row["repetition"]: row for row in rows if row["arm"] == arm}
         for arm in ARMS
     }
-    pairs = []
+    pairs: list[dict[str, Any]] = []
     for repetition in REPETITIONS:
         before, after = (arms[arm][repetition] for arm in ARMS)
         ratios = {

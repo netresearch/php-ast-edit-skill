@@ -107,7 +107,7 @@ class ManifestTests(unittest.TestCase):
                     )
                     work = Path(prepared["work"])
                     state = Path(prepared["evidence"]) / runner.STATE
-                    agent_benchmark.TASKS = manifest_path
+                    agent_benchmark.TASKS = manifest_path  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
                     self.assertFalse(agent_benchmark.grade(row, work, state)["passed"])
                     initial_check = subprocess.run(
                         ["php", tasks.CHECK_PATH],
@@ -170,7 +170,7 @@ class ManifestTests(unittest.TestCase):
                             )
                             support.write_bytes(original)
         finally:
-            agent_benchmark.TASKS = previous_tasks
+            agent_benchmark.TASKS = previous_tasks  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
             if old_resolver is None:
                 os.environ.pop("PHP_AST_EDIT_PHPACTOR", None)
             else:

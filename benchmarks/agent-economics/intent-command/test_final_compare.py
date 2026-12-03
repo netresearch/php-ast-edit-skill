@@ -17,7 +17,9 @@ def report():
         for arm in final_compare.ARMS:
             for repetition in range(1, 11):
                 tokens = 100 if arm == final_compare.ARMS[0] else 80
-                metrics = dict.fromkeys(unchanged_compare.METRICS, 0)
+                metrics: dict[str, int | Decimal] = dict.fromkeys(
+                    unchanged_compare.METRICS, 0
+                )
                 metrics.update(
                     total_tokens=tokens,
                     input_tokens=tokens,

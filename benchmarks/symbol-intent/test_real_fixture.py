@@ -230,8 +230,8 @@ class OracleTests(unittest.TestCase):
             self.assertNotEqual(result["before"], result["after"])
 
 
-SOURCE = os.environ.get("NR_LLM_SOURCE_REPO")
-PHPUNIT = os.environ.get("PHP_AST_TEST_PHPUNIT")
+SOURCE = os.environ.get("NR_LLM_SOURCE_REPO", "")
+PHPUNIT = os.environ.get("PHP_AST_TEST_PHPUNIT", "")
 
 
 @unittest.skipUnless(

@@ -46,7 +46,7 @@ class ExactTaskTests(unittest.TestCase):
                     campaign = Path(name)
                     manifest_path = campaign / "controller/benchmarks/tasks.json"
                     base.runner.save(manifest_path, exact_tasks.manifest())
-                    base.agent_benchmark.TASKS = manifest_path
+                    base.agent_benchmark.TASKS = manifest_path  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
                     template = base.runner.exact_template(
                         campaign, task, campaign / "templates" / task["id"]
                     )
@@ -97,7 +97,7 @@ class ExactTaskTests(unittest.TestCase):
                         base.agent_benchmark.grade(task, work, state)["passed"]
                     )
         finally:
-            base.agent_benchmark.TASKS = previous_tasks
+            base.agent_benchmark.TASKS = previous_tasks  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
 
 
 if __name__ == "__main__":

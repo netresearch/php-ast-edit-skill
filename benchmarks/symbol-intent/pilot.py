@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]
@@ -426,7 +427,7 @@ def run_pilot(args):
             (run / PROMPT_FILE).read_text(),
         ]
         save(run / "argv.json", argv)
-        measurement = {
+        measurement: dict[str, Any] = {
             **row,
             "config_sha256": sha(output / CONFIG_FILE),
             **capture(argv, run, config["timeout_seconds"]),

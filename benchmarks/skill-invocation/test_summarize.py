@@ -20,6 +20,8 @@ import unittest
 SUMMARIZE = pathlib.Path(__file__).resolve().parent / "summarize.py"
 
 specification = importlib.util.spec_from_file_location("summarize", SUMMARIZE)
+assert specification is not None
+assert specification.loader is not None
 summarize = importlib.util.module_from_spec(specification)
 specification.loader.exec_module(summarize)
 

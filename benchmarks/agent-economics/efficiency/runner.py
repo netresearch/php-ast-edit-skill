@@ -896,11 +896,6 @@ def run_one(base, row, config):
         result["grading_error"] = str(error)
     result["engine_audit"] = audit_records(evidence / "engine-audit.jsonl")
     if row["variant"] in (*REVIEW_CONTEXT_ARMS, *SHARED_REPORT_ARMS):
-        validator = (
-            shared_presentation_valid
-            if row["variant"] in SHARED_REPORT_ARMS
-            else presentation_valid
-        )
         audit = result["engine_audit"]
         requests = {
             entry.get("id"): entry.get("argv")
@@ -920,9 +915,13 @@ def run_one(base, row, config):
             )
             or any(
                 not (
-                    validator(entry, row["variant"], argv=requests.get(entry.get("id")))
+                    shared_presentation_valid(
+                        entry, row["variant"], argv=requests.get(entry.get("id"))
+                    )
                     if row["variant"] in SHARED_REPORT_ARMS
-                    else validator(entry, row["variant"], root=Path(row["work"]))
+                    else presentation_valid(
+                        entry, row["variant"], root=Path(row["work"])
+                    )
                 )
                 for entry in audit["records"]
                 if entry.get("event") == "engine_result"
