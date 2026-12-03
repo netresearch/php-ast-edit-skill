@@ -14,6 +14,6 @@ jobs:
   tests:
     permissions:
       contents: read
-    uses: netresearch/skill-repo-skill/.github/workflows/tests.yml@main
+    uses: lufox-digital/skill-repo-skill/.github/workflows/tests.yml@main
     with:
       php_glob: tests/run.php
