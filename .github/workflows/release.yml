@@ -12,7 +12,7 @@ permissions: {}
 
 # The shared skill-repo workflow cannot run a runtime build before packaging.
 # Preserve its signed-tag → checksums → Cosign → provenance → publication contract.
-# Upstream: https://github.com/netresearch/skill-repo-skill/blob/main/.github/workflows/release.yml
+# Upstream: https://github.com/lufox-digital/skill-repo-skill/blob/main/.github/workflows/release.yml
 jobs:
   release:
     runs-on: ubuntu-latest

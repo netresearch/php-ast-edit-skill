@@ -243,12 +243,12 @@ reaggregation; the adapter remains experimental benchmark tooling.
 
 ## Historical development measurements
 
-The [v0.7.0 release](https://github.com/netresearch/php-ast-edit-skill/releases/tag/v0.7.0)
+The [v0.7.0 release](https://github.com/lufox-digital/php-ast-edit-skill/releases/tag/v0.7.0)
 reports twelve controlled `claude -p` runs with identical worktrees and per-run JSON
 usage. These are published first-party development observations. They compare successive
-tool iterations: [PR #27](https://github.com/netresearch/php-ast-edit-skill/pull/27) reports
+tool iterations: [PR #27](https://github.com/lufox-digital/php-ast-edit-skill/pull/27) reports
 15 to 13 turns, 106 to 82 seconds, and $0.375 to $0.348; the
-[later error-message change](https://github.com/netresearch/php-ast-edit-skill/commit/2789c54a46e5887338d8c5b00f7cfee5b0b62859)
+[later error-message change](https://github.com/lufox-digital/php-ast-edit-skill/commit/2789c54a46e5887338d8c5b00f7cfee5b0b62859)
 reports 6 turns and $0.244. The 82-second result belongs to the intermediate 13-turn build.
 
 The public tag tree, release assets, and linked PR materials inspected for this review did

@@ -36,7 +36,7 @@ snapshots; changes listed as Unreleased require a source checkout until publishe
 Requirements: PHP 8.2+ with JSON and tokenizer, Composer 2.2+, and Git. The executable example also uses Bash and `jq`. Installation needs network access; local editing does not.
 
 ```bash
-git clone https://github.com/netresearch/php-ast-edit-skill.git
+git clone https://github.com/lufox-digital/php-ast-edit-skill.git
 cd php-ast-edit-skill
 composer install --no-interaction
 bin/php-ast-edit help
@@ -286,25 +286,25 @@ In CI, every push and pull request runs `bash tests/run.sh --runtime-only` on PH
 
 This repository follows the Lufox organisation policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
 
 The security assurance case for this repository (threat model, trust boundaries, countermeasures and limits) is in [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md).
 
-Checks that run on pull requests in this repository: Validate (`validate.yml`: skill structure, plugin manifest sync, markdownlint, yamllint, actionlint, JSON syntax, ShellCheck at style severity, ruff, checkpoint schemas), Lint (`lint.yml`, reported as Skill Validation: a second call of the same `validate.yml` reusable), Eval Validation, Harness Verification, Skill Tests, Formatting, PHP Tests, Distribution, Security (`security.yml`: Betterleaks secret scanning of the git history, zizmor on the workflow files, Dependency Review, and Composer Audit plus Opengrep SAST through `netresearch/typo3-ci-workflows`) and Template Drift (`check-template-drift.yml`, which fails when a file governed by the `skill` template of `netresearch/.github` differs from it; the one recorded exception, `release.yml`, is listed in `.github/template.yaml`). Harness Verification, Security and Template Drift run for pull requests that target `main` or `master`, and Dependency Review runs on pull requests only. Pushes to any branch run Validate, Skill Tests, Formatting, PHP Tests and Distribution; pushes to `main` also run Lint, and pushes to `main` or `master` run Eval Validation, Security and Template Drift. OpenSSF Scorecard (`scorecard.yml`) runs on pushes to `main` or `master`, weekly and on demand, not on pull requests. `labeler.yml` applies labels from `.github/labeler.yml` to pull requests through an organisation reusable workflow (`pull_request_target`, no checkout of the pull request code). Pull requests from collaborators with write access are approved automatically by `pr-quality.yml`, and `auto-merge-deps.yml` runs on every pull request but is skipped unless Renovate or Dependabot opened it and the pull request carries neither the `deps-major` nor the `deps-no-automerge` label. CodeQL (actions, python) runs as the `codeql` job of `security.yml`. Configured outside the workflow files, SonarCloud Code Analysis (SonarCloud automatic analysis), the DCO check and the CodeRabbit review status also run on pull requests. Code scanning reports the CodeQL and SonarCloud results again as the `CodeQL` and `SonarCloud` check runs. GitHub secret scanning with push protection is enabled as a repository setting. Static analysis follows the organisation rule [Static analysis (SAST)](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast); in this repository Opengrep (in Security), CodeQL and SonarCloud provide it.
+Checks that run on pull requests in this repository: Validate (`validate.yml`: skill structure, plugin manifest sync, markdownlint, yamllint, actionlint, JSON syntax, ShellCheck at style severity, ruff, checkpoint schemas), Lint (`lint.yml`, reported as Skill Validation: a second call of the same `validate.yml` reusable), Eval Validation, Harness Verification, Skill Tests, Formatting, PHP Tests, Distribution, Security (`security.yml`: Betterleaks secret scanning of the git history, zizmor on the workflow files, Dependency Review, and Composer Audit plus Opengrep SAST through `netresearch/typo3-ci-workflows`) and Template Drift (`check-template-drift.yml`, which fails when a file governed by the `skill` template of `netresearch/.github` differs from it; the one recorded exception, `release.yml`, is listed in `.github/template.yaml`). Harness Verification, Security and Template Drift run for pull requests that target `main` or `master`, and Dependency Review runs on pull requests only. Pushes to any branch run Validate, Skill Tests, Formatting, PHP Tests and Distribution; pushes to `main` also run Lint, and pushes to `main` or `master` run Eval Validation, Security and Template Drift. OpenSSF Scorecard (`scorecard.yml`) runs on pushes to `main` or `master`, weekly and on demand, not on pull requests. `labeler.yml` applies labels from `.github/labeler.yml` to pull requests through an organisation reusable workflow (`pull_request_target`, no checkout of the pull request code). Pull requests from collaborators with write access are approved automatically by `pr-quality.yml`, and `auto-merge-deps.yml` runs on every pull request but is skipped unless Renovate or Dependabot opened it and the pull request carries neither the `deps-major` nor the `deps-no-automerge` label. CodeQL (actions, python) runs as the `codeql` job of `security.yml`. Configured outside the workflow files, SonarCloud Code Analysis (SonarCloud automatic analysis), the DCO check and the CodeRabbit review status also run on pull requests. Code scanning reports the CodeQL and SonarCloud results again as the `CodeQL` and `SonarCloud` check runs. GitHub secret scanning with push protection is enabled as a repository setting. Static analysis follows the organisation rule [Static analysis (SAST)](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast); in this repository Opengrep (in Security), CodeQL and SonarCloud provide it.
 
 ## Related skills
 
- [php-modernization](https://github.com/netresearch/php-modernization-skill) for modernization decisions and [file-search](https://github.com/netresearch/file-search-skill) for discovery.
+ [php-modernization](https://github.com/lufox-digital/php-modernization-skill) for modernization decisions and [file-search](https://github.com/lufox-digital/file-search-skill) for discovery.
 
 Classification: `action_level: modifies_files`; `risk_level: medium`.
 
 Checkpoints: none (justified — workflow adherence requires tool traces; executable fixtures
 and distribution tests cover observable outcomes). When discovery descriptions change,
-update the [marketplace](https://github.com/netresearch/claude-code-marketplace) entry in
+update the [marketplace](https://github.com/lufox-digital/claude-code-marketplace) entry in
 the corresponding release process.
 
 ## License
