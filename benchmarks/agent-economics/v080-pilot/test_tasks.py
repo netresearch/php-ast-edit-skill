@@ -171,7 +171,7 @@ class TaskManifestTests(unittest.TestCase):
                     )
                     work = Path(prepared["work"])
                     state = Path(prepared["evidence"]) / runner.STATE
-                    agent_benchmark.TASKS = manifest_path
+                    agent_benchmark.TASKS = manifest_path  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
                     self.assertFalse(agent_benchmark.grade(row, work, state)["passed"])
 
                     payload = {
@@ -245,7 +245,7 @@ class TaskManifestTests(unittest.TestCase):
                         )
                         child.write_text(child_bytes)
         finally:
-            agent_benchmark.TASKS = manifest_path_before
+            agent_benchmark.TASKS = manifest_path_before  # ty: ignore[missing-attribute]  # TASKS set on path-loaded module
             if old_resolver is None:
                 os.environ.pop("PHP_AST_EDIT_PHPACTOR", None)
             else:

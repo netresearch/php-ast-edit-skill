@@ -121,8 +121,10 @@ class Client:
     def send(self, message):
         message = {"jsonrpc": "2.0", **message}
         data = json.dumps(message, ensure_ascii=False).encode("utf-8")
-        self.process.stdin.write(f"Content-Length: {len(data)}\r\n\r\n".encode() + data)
-        self.process.stdin.flush()
+        stdin = self.process.stdin
+        assert stdin is not None  # Popen was given stdin=PIPE
+        stdin.write(f"Content-Length: {len(data)}\r\n\r\n".encode() + data)
+        stdin.flush()
         self.events.append({"direction": "out", "message": message})
 
     def receive(self):
@@ -230,8 +232,10 @@ class Client:
                 with suppress(ProcessLookupError):
                     os.killpg(self.process.pid, signal.SIGKILL)
                 self.process.wait(timeout=3)
-        self.process.stdin.close()
-        self.process.stdout.close()
+        stdin, stdout = self.process.stdin, self.process.stdout
+        assert stdin is not None and stdout is not None  # Popen was given PIPEs
+        stdin.close()
+        stdout.close()
         self.stderr.close()
         self.reader.join(timeout=1)
 

@@ -208,8 +208,11 @@ def summarize(events, requested_model):
         ),
         None,
     )
+    if init is None:
+        raise ValueError("Missing native init")
     validate_init(init, requested_model)
-    require(terminal is not None, "Missing native terminal result; spend is unknown")
+    if terminal is None:
+        raise ValueError("Missing native terminal result; spend is unknown")
     models = terminal.get("modelUsage", {})
     all_tokens = usage_totals(models)
     validate_terminal_usage(terminal, all_tokens)

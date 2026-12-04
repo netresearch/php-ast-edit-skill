@@ -50,7 +50,8 @@ def completed_calls(events):
             seen.add(block["id"])
             pending = block
             continue
-        require(pending is not None, "Tool result precedes its request")
+        if pending is None:
+            raise ValueError("Tool result precedes its request")
         require(block["tool_use_id"] == pending["id"], "Tool result ID differs")
         require(type(block.get(IS_ERROR, False)) is bool, "Invalid tool outcome")
         yield pending, block

@@ -143,7 +143,7 @@ def tokens(measurement: dict[str, Any]) -> dict[str, int | None]:
     complete = all(value is not None for value in values.values())
     total = integer(usage.get("totalTokens")) if complete else None
     if total is None and complete:
-        total = sum(values.values())  # type: ignore[arg-type]
+        total = sum(value for value in values.values() if value is not None)
     values["total_tokens"] = total
     return values
 

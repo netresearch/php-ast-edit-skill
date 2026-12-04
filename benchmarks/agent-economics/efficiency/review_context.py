@@ -491,7 +491,7 @@ def _unchanged_presentation_valid(
 ) -> bool:
     stdout, presented = entry["stdout"], entry["presented_stdout"]
     report = _json_object(stdout)
-    if not _context_requests(report, entry["exit_code"]):
+    if report is None or not _context_requests(report, entry["exit_code"]):
         return stdout == presented
     requests, excluded = _unchanged_requests(report, root)
     if mode == UNCHANGED_MODES[0]:
@@ -501,7 +501,8 @@ def _unchanged_presentation_valid(
         return False
     context = augmented.get("reviewContext")
     if (
-        not _review_context_valid(context, set(requests))
+        not isinstance(context, dict)
+        or not _review_context_valid(context, set(requests))
         or context.get("scope") != "unchanged-files"
         or type(context.get("excludedChanged")) is not int
         or context["excludedChanged"] != excluded

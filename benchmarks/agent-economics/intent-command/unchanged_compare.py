@@ -212,7 +212,7 @@ def _task_result(
         for arm in arms
     }
     control, treatment = by_arm[arms[0]], by_arm[arms[1]]
-    pairs = []
+    pairs: list[dict[str, Any]] = []
     for repetition in REPETITIONS:
         before, after = control[repetition], treatment[repetition]
         pairs.append(

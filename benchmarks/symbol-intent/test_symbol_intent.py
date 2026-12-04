@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest.mock import MagicMock, patch
 
 HERE = Path(__file__).resolve().parent
@@ -159,7 +160,7 @@ class PureTests(unittest.TestCase):
                 },
                 "newText": "load",
             }
-            valid = {
+            valid: dict[str, Any] = {
                 "documentChanges": [
                     {
                         "textDocument": {"uri": path.as_uri(), "version": 0},

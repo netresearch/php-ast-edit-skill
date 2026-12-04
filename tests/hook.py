@@ -104,6 +104,8 @@ def denies(tool: str, tool_input: dict) -> bool:
 def footer() -> str:
     """The denial message, read from the gate rather than restated here."""
     specification = importlib.util.spec_from_file_location("php_ast_only", HOOK)
+    assert specification is not None
+    assert specification.loader is not None
     module = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(module)
     return module.FOOTER

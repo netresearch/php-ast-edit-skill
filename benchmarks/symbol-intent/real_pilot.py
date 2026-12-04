@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 import entrypoint_trial
 import pilot
@@ -583,7 +584,10 @@ def run(args):
         )
         argv = candidate_argv(config, run_dir)
         pilot.save(run_dir / "argv.json", argv)
-        record = {**row, "config_sha256": pilot.sha(output / pilot.CONFIG_FILE)}
+        record: dict[str, Any] = {
+            **row,
+            "config_sha256": pilot.sha(output / pilot.CONFIG_FILE),
+        }
         try:
             record.update(pilot.capture(argv, run_dir, config["timeout_seconds"]))
         except (OSError, subprocess.SubprocessError) as error:
@@ -717,9 +721,10 @@ def paired_effect(records, before_arm, after_arm, experiment=EXPERIMENT):
         # Keep the first observed row; planned rows only fill unattempted pairs.
         indexed.setdefault((record["arm"], record["repetition"]), record)
     for repeat in range(10):
-        pair = [indexed.get((arm, repeat)) for arm in (before_arm, after_arm)]
-        if any(r is None for r in pair):
+        first, second = (indexed.get((arm, repeat)) for arm in (before_arm, after_arm))
+        if first is None or second is None:
             continue
+        pair = [first, second]
         before, after = (metrics(r, experiment) for r in pair)
         values = {
             key: after[key] - before[key]
