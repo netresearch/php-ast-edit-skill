@@ -4,7 +4,7 @@
 # Extracted public PHP fixture
 
 This benchmark exports six original PHP files from the public
-[`netresearch/t3x-nr-llm` commit b505c936935b99baa3088ce62ad222d2ba61cee0](https://github.com/netresearch/t3x-nr-llm/commit/b505c936935b99baa3088ce62ad222d2ba61cee0).
+[`netresearch/t3x-nr-llm` commit b505c936935b99baa3088ce62ad222d2ba61cee0](https://github.com/lufox-digital/t3x-nr-llm/commit/b505c936935b99baa3088ce62ad222d2ba61cee0).
 The export includes the upstream `LICENSE`, original copyright/SPDX headers,
 and deterministic `PROVENANCE.json` with source hashes. Upstream declares
 `GPL-2.0-or-later`. PHP source is extracted into disposable directories. Published

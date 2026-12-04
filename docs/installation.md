@@ -13,7 +13,7 @@ limitations; a release published after those repairs carries the bundled assets.
 ## Source checkout: the recommended development path
 
 ```bash
-git clone https://github.com/netresearch/php-ast-edit-skill.git
+git clone https://github.com/lufox-digital/php-ast-edit-skill.git
 cd php-ast-edit-skill
 composer install --no-interaction
 bin/php-ast-edit help
@@ -30,7 +30,7 @@ Use an explicit VCS repository until availability of the desired version on Pack
 has been verified. This avoids depending on an unregistered package name:
 
 ```bash
-composer config repositories.php-ast-edit vcs https://github.com/netresearch/php-ast-edit-skill.git
+composer config repositories.php-ast-edit vcs https://github.com/lufox-digital/php-ast-edit-skill.git
 composer require --dev --no-plugins --no-scripts netresearch/php-ast-edit-skill:dev-main
 vendor/bin/php-ast-edit doctor
 ```
@@ -56,7 +56,7 @@ Releases built with the current packaging pipeline contain:
 - Plugin and skill archives with a bundled PHAR next to their wrapper.
 - `SHA256SUMS.txt` and `runtime-dependencies.json` for artifact and dependency inspection.
 
-Choose assets from a specific [release](https://github.com/netresearch/php-ast-edit-skill/releases).
+Choose assets from a specific [release](https://github.com/lufox-digital/php-ast-edit-skill/releases).
 Confirm the listed assets exist; the historical v0.7.0 archives did **not** bundle an engine.
 This documentation does not retroactively change those released archives.
 
@@ -123,7 +123,7 @@ that every reference can be resolved.
 For an agent supported by the skills installer:
 
 ```bash
-npx skills add https://github.com/netresearch/php-ast-edit-skill --skill php-structured-edit
+npx skills add https://github.com/lufox-digital/php-ast-edit-skill --skill php-structured-edit
 ```
 
 A source-based skill install may omit the engine. Install the engine using a path above,
@@ -132,7 +132,7 @@ The stable skill name is `php-structured-edit`; the repository is `php-ast-edit-
 
 For Claude Code, adding a marketplace only registers it. Install the specific plugin from
 that marketplace as a separate step, using the exact identifier shown by its current
-listing. See the [Netresearch marketplace](https://github.com/netresearch/claude-code-marketplace)
+listing. See the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace)
 for the current installation command. No unverified plugin identifier is assumed here.
 
 ## Troubleshooting

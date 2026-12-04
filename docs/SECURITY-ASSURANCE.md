@@ -3,7 +3,7 @@
 
 # Security assurance case — php-ast-edit-skill
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it and, where one exists, the test that checks it. Reporting a vulnerability: see the organisation's [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it and, where one exists, the test that checks it. Reporting a vulnerability: see the organisation's [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md).
 
 ## What the repository ships
 
@@ -70,5 +70,5 @@ Which checks must pass before a pull request can merge is set in the branch prot
 - The transaction is not atomic for the operating system: concurrent readers can see some files written and others not, and side effects of configured commands are outside the rollback (README, "Guarantees and limits").
 - Parsing and `php -l` show that the output is syntactically valid PHP, not that it behaves correctly. Run the project's tests.
 - The enforcement hook is a linter-like aid with documented bypasses, not a security boundary (`skills/php-structured-edit/references/enforcement.md`).
-- This repository's CI scans the git history for secrets (Betterleaks), checks the workflow files with zizmor, reviews dependency changes on pull requests, runs Composer Audit and an Opengrep static analysis (`.github/workflows/security.yml`). CodeQL, as the `codeql` job of `.github/workflows/security.yml`, and SonarCloud automatic analysis, configured outside the repository, add static analysis on pull requests. Such scans report known patterns; they do not show that the code is free of vulnerabilities. The organisation's rule for static analysis is [Static analysis (SAST)](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast); its policy on handling findings is linked from the README.
+- This repository's CI scans the git history for secrets (Betterleaks), checks the workflow files with zizmor, reviews dependency changes on pull requests, runs Composer Audit and an Opengrep static analysis (`.github/workflows/security.yml`). CodeQL, as the `codeql` job of `.github/workflows/security.yml`, and SonarCloud automatic analysis, configured outside the repository, add static analysis on pull requests. Such scans report known patterns; they do not show that the code is free of vulnerabilities. The organisation's rule for static analysis is [Static analysis (SAST)](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast); its policy on handling findings is linked from the README.
 - Security fixes follow the supported-versions rules of the organisation's security policy; older releases may not receive them.
