@@ -166,7 +166,7 @@ class ReviewArmTests(unittest.TestCase):
                     self.assertNotIn("PHP_AST_REVIEW_CONTEXT", env)
                     self.assertNotIn("PHP_AST_REVIEW_FIXTURE", env)
                     self.assertEqual(
-                        env["PHP_AST_EDIT_BIN"], str(base / "runtime/bin/php-ast-edit")
+                        env["PHP_AST_EDIT_BIN"], str(base / "runtime/cli/php-ast-edit")
                     )
             for arm in REVIEW_ARMS:
                 env = runner.candidate_environment(base, evidence, arm)
@@ -182,7 +182,7 @@ class ReviewArmTests(unittest.TestCase):
                     str(base / "runtime/review-proxy/php-ast-edit"),
                 )
                 self.assertEqual(
-                    env["PHP_AST_REAL_BIN"], str(base / "runtime/bin/php-ast-edit")
+                    env["PHP_AST_REAL_BIN"], str(base / "runtime/cli/php-ast-edit")
                 )
             self.assertEqual(os.environ["PHP_AST_REVIEW_CONTEXT"], "review_excerpts")
 
@@ -420,9 +420,9 @@ class RealAdapterIntegrationTests(unittest.TestCase):
                 )
                 work.mkdir()
                 evidence.mkdir()
-                (runtime / "bin").mkdir(parents=True)
-                (runtime / "bin/php-ast-edit").symlink_to(
-                    repository / "bin/php-ast-edit"
+                (runtime / "cli").mkdir(parents=True)
+                (runtime / "cli/php-ast-edit").symlink_to(
+                    repository / "cli/php-ast-edit"
                 )
                 (runtime / "vendor").symlink_to(
                     repository / "vendor", target_is_directory=True

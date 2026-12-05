@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ENGINE = ROOT / "bin/php-ast-edit"
+ENGINE = ROOT / "cli/php-ast-edit"
 SKILL = ROOT / "skills/php-structured-edit/SKILL.md"
 
 # Each entry: the document, and the file it needs to exist first.

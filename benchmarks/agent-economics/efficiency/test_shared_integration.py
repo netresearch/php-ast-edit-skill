@@ -122,12 +122,12 @@ class SharedArmTests(unittest.TestCase):
                     env.get("PHP_AST_SHARED_REPORT"), arm if arm in ARMS else None
                 )
                 self.assertEqual(
-                    env["PHP_AST_REAL_BIN"], str(base / "runtime/bin/php-ast-edit")
+                    env["PHP_AST_REAL_BIN"], str(base / "runtime/cli/php-ast-edit")
                 )
                 expected = (
                     "runtime/review-proxy/php-ast-edit"
                     if arm in ARMS
-                    else "runtime/bin/php-ast-edit"
+                    else "runtime/cli/php-ast-edit"
                 )
                 self.assertEqual(env["PHP_AST_EDIT_BIN"], str(base / expected))
             for key, value in inherited.items():

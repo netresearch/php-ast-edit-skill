@@ -9,7 +9,7 @@ This document states what a user can expect from this repository in terms of sec
 
 | Part | Files | Runs where |
 | --- | --- | --- |
-| PHP command-line editor `php-ast-edit` | `bin/php-ast-edit`, `src/` | On the user's machine, with the user's privileges, in the PHP project it edits |
+| PHP command-line editor `php-ast-edit` | `cli/php-ast-edit`, `src/` | On the user's machine, with the user's privileges, in the PHP project it edits |
 | Skill instructions and wrapper | `skills/php-structured-edit/SKILL.md`, `references/*.md`, `scripts/php-ast-edit` | The agent reads the Markdown as instructions; the wrapper finds and runs the editor |
 | Enforcement hook | `hooks/php-ast-only.py` | In the agent harness, before each tool call, when a user wires it up |
 | Release artefacts | PHAR, archives, `runtime-dependencies.json`, `SHA256SUMS.txt` built by `scripts/build-release.sh` | Downloaded by users from GitHub releases |

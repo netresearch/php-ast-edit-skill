@@ -30,11 +30,11 @@
     }
   },
   "bin": [
-    "bin/php-ast-edit"
+    "cli/php-ast-edit"
   ],
   "scripts": {
     "cgl": [
-      "@php bin/php-ast-edit format --path .",
+      "@php cli/php-ast-edit format --path .",
       "php-cs-fixer fix"
     ],
     "cgl:check": [

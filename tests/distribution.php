@@ -16,7 +16,7 @@ foreach (['src/distribution-untracked.txt', 'bin/distribution-untracked.txt'] as
 }
 
 foreach ([
-    'bin/php-ast-edit',
+    'cli/php-ast-edit',
     'src/Application.php',
     'vendor/autoload.php',
     'vendor/nikic/php-parser/lib/PhpParser/ParserFactory.php',

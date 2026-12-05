@@ -254,7 +254,7 @@ def snapshot(args, base):
         "Commit the experiment before executable preparation",
     )
     runtime, controller = base / "runtime", base / "controller"
-    archive(source, commit, ["src", "bin", "skills/php-structured-edit"], runtime)
+    archive(source, commit, ["src", "cli", "skills/php-structured-edit"], runtime)
     archive(
         source,
         commit,
@@ -515,7 +515,7 @@ def make_templates(base, task_ids, tasks):
                 "python3",
                 str(base / "controller/benchmarks/agent_benchmark.py"),
                 "--bin",
-                str(base / "runtime/bin/php-ast-edit"),
+                str(base / "runtime/cli/php-ast-edit"),
                 "prepare",
                 task,
                 "--work",
@@ -750,7 +750,7 @@ def candidate_environment(base, evidence, variant=None):
     env["PATH"] = os.pathsep.join(
         [str(base / "tools"), str(base / "runtime/adapter"), env.get("PATH", "")]
     )
-    env["PHP_AST_EDIT_BIN"] = str(base / "runtime/bin/php-ast-edit")
+    env["PHP_AST_EDIT_BIN"] = str(base / "runtime/cli/php-ast-edit")
     env["PHP_AST_REAL_BIN"] = env["PHP_AST_EDIT_BIN"]
     env["PHP_AST_ENGINE_AUDIT"] = str(evidence / "engine-audit.jsonl")
     env["PHP_AST_AGENT_STATE_DIR"] = str(evidence / "adapter-state")

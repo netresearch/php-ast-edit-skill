@@ -91,7 +91,7 @@ def runtime_identity():
         HERE / "ast.php",
         HERE / "lsp.py",
         HERE / "symbol_intent.py",
-        RUNTIME / "bin/php-ast-edit",
+        RUNTIME / "cli/php-ast-edit",
         RUNTIME / "composer.json",
     ]
     files += sorted((RUNTIME / "src").rglob("*.php"))
@@ -419,7 +419,7 @@ def apply_plan(args, state):
         "STALE_PLAN: workspace files changed, appeared or disappeared",
     )
     status, report = invoke(
-        [str(RUNTIME / "bin/php-ast-edit"), "apply"],
+        [str(RUNTIME / "cli/php-ast-edit"), "apply"],
         {**record["document"], "report": "compact"},
         root,
     )

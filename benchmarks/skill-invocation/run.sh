@@ -19,7 +19,7 @@
 #   BENCH=/tmp/bench                 working root, holds cfg-*/ out/ work/
 #   REPO=/path/to/a/php/repository   the subject; a real one, not a fixture
 #   BASE=<commit>                    pinned, so every arm edits the same bytes
-#   TOOL=/path/to/php-ast-edit-skill this repository, for bin/php-ast-edit
+#   TOOL=/path/to/php-ast-edit-skill this repository, for cli/php-ast-edit
 #
 # Usage: run.sh <task-id> <arm> <prompt> [model]
 #        arm: free (no skill) | any cfg-<arm> you prepared
@@ -130,7 +130,7 @@ PYEOF
     exit 2
   fi
 fi
-export PATH="$TOOL/bin:$PATH"
+export PATH="$TOOL/cli:$PATH"
 
 # `claude -p` waits on stdin for three seconds before giving up; closing it keeps the
 # measured wall time from carrying that wait.

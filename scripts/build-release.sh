@@ -46,7 +46,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/runtime/scripts" "$WORK/skill" "$WORK/plugin/skills/php-structured-edit"
 copy_tracked src "$WORK/runtime/src"
-copy_tracked bin "$WORK/runtime/bin"
+copy_tracked cli "$WORK/runtime/cli"
 cp "$ROOT/composer.json" "$ROOT/LICENSE-MIT" "$ROOT/LICENSE-CC-BY-SA-4.0" "$WORK/runtime/"
 cp "$ROOT/scripts/build-phar.php" "$WORK/runtime/scripts/"
 # Resolve on the supported PHP floor even when building with a newer interpreter.

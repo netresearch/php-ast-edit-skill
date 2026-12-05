@@ -80,7 +80,7 @@ def arm(bench: Path, name: str, hook: str | None = None) -> Path:
 def stub_claude(root: Path) -> Path:
     """A `claude` that answers instantly, so a case may run an arm to completion.
 
-    run.sh puts $TOOL/bin first and the inherited PATH after it, and $TOOL/bin holds
+    run.sh puts $TOOL/cli first and the inherited PATH after it, and $TOOL/cli holds
     the engine rather than the CLI, so this directory is what `claude` resolves to.
     Without it a test that gets past the configuration check would start a real
     fifteen-minute session against the API.

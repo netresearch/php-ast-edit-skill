@@ -94,7 +94,7 @@ use. Publish only these synthetic fixtures and allowlisted candidate evidence.
 
 ```bash
 python3 benchmarks/agent-economics/intent-command/exact_tasks.py --output /tmp/exact-invocation-tasks.json
-PHP_AST_PILOT_ARTIFACT="$PWD/bin/php-ast-edit" PHP_AST_PILOT_PHPACTOR=<PINNED_PHPACTOR> \
+PHP_AST_PILOT_ARTIFACT="$PWD/cli/php-ast-edit" PHP_AST_PILOT_PHPACTOR=<PINNED_PHPACTOR> \
   python3 -m unittest discover -s benchmarks/agent-economics/intent-command -p 'test_*.py'
 python3 benchmarks/agent-economics/efficiency/test_harness.py
 python3 benchmarks/agent-economics/efficiency/runner.py prepare \

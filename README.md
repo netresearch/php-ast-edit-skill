@@ -39,20 +39,20 @@ Requirements: PHP 8.2+ with JSON and tokenizer, Composer 2.2+, and Git. The exec
 git clone https://github.com/lufox-digital/php-ast-edit-skill.git
 cd php-ast-edit-skill
 composer install --no-interaction
-bin/php-ast-edit help
+cli/php-ast-edit help
 bash docs/quickstart.sh
 ```
 
 The example creates a temporary PHP class **through the CLI**, adds a method using a named selector, checks the return value at runtime, and displays the diff. It removes its temporary files afterwards. No repository-wide formatting setup is required.
 
-Use `bin/php-ast-edit` inside a source checkout. Use `vendor/bin/php-ast-edit` when installed into another project through Composer. Installing agent instructions alone does not necessarily install the executable. See [installation](docs/installation.md) for Composer VCS, release archives, and skill setup.
+Use `cli/php-ast-edit` inside a source checkout. Use `vendor/bin/php-ast-edit` when installed into another project through Composer. Installing agent instructions alone does not necessarily install the executable. See [installation](docs/installation.md) for Composer VCS, release archives, and skill setup.
 
 ## Rename a method by intention
 
 Available on development `main`:
 
 ```bash
-bin/php-ast-edit rename --method 'App\Checkout::submit' --to placeOrder
+cli/php-ast-edit rename --method 'App\Checkout::submit' --to placeOrder
 ```
 
 The command discovers the declaration and submits one guarded transaction. Non-private

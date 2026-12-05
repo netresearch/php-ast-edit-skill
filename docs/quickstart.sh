@@ -5,7 +5,7 @@
 # Executable documentation: no network and no project-wide formatting changes.
 set -euo pipefail
 QUICKSTART_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-QUICKSTART_BIN="${PHP_AST_EDIT_BIN:-$QUICKSTART_ROOT/bin/php-ast-edit}"
+QUICKSTART_BIN="${PHP_AST_EDIT_BIN:-$QUICKSTART_ROOT/cli/php-ast-edit}"
 QUICKSTART_WORK="$(mktemp -d)"
 trap 'rm -rf "$QUICKSTART_WORK"' EXIT
 command -v jq >/dev/null

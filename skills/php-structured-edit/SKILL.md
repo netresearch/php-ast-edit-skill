@@ -8,7 +8,7 @@ description: "Use when changing PHP source: method or variable renames, declarat
 # PHP Structured Edit
 
 Use `php-ast-edit` for PHP writes. Use the supplied executable directly, or resolve
-repository `bin/php-ast-edit`, `vendor/bin/php-ast-edit`, PATH or this skill's wrapper
+repository `cli/php-ast-edit`, `vendor/bin/php-ast-edit`, PATH or this skill's wrapper
 once. Correct rejected requests rather than falling back to text writes.
 
 ## Method renames

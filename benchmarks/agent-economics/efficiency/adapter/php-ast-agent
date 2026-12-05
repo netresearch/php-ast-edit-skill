@@ -38,7 +38,7 @@ def engine_path():
     return (
         Path(configured).resolve()
         if configured
-        else HERE.parents[3] / "bin/php-ast-edit"
+        else HERE.parents[3] / "cli/php-ast-edit"
     )
 
 

@@ -15,7 +15,7 @@ PHP CLI plus Agent Skill for AST-native PHP source mutations.
 │   ├── evals/evals.json               # Outcome evals; eval_queries.json tests routing
 │   ├── references/operations.md       # Edit schema, parseAs contexts, operation catalog
 │   ├── references/enforcement.md      # PreToolUse gate wiring
-│   └── scripts/php-ast-edit           # Wrapper: repo bin, vendor/bin, PHAR, or PATH
+│   └── scripts/php-ast-edit           # Wrapper: repo cli, vendor/bin, PHAR, or PATH
 ├── src/
 │   ├── MethodRenameCommand.php        # Named method intent → unique guarded declaration
 │   ├── Application.php                # CLI dispatch (inspect, apply, validate, contexts, help)
@@ -37,7 +37,7 @@ PHP CLI plus Agent Skill for AST-native PHP source mutations.
 │   ├── ContextParser.php               # Snippet → AST via synthetic host contexts
 │   ├── SnippetParser.php               # Deprecated facade over ContextParser
 │   └── Exception/EditException.php     # Typed failure
-├── bin/php-ast-edit                    # CLI entrypoint
+├── cli/php-ast-edit                    # CLI entrypoint
 ├── hooks/php-ast-only.py               # PreToolUse gate: no text mutation of .php
 ├── scripts/
 │   ├── check.php                       # php -l over every shipped PHP file
@@ -73,16 +73,16 @@ PHP CLI plus Agent Skill for AST-native PHP source mutations.
 - `bash tests/run.sh` — full runtime suite, executable docs, task oracles, clean install and artifact checks
 - `bash tests/run.sh --runtime-only` — omit the separately matrix-tested distribution suite
 - `composer cgl` — canonical print plus the project's formatting rules; run before committing PHP
-- `php scripts/check.php` — `php -l` over `src/` and the named entrypoints in `bin/`, `scripts/` and `tests/`
+- `php scripts/check.php` — `php -l` over `src/` and the named entrypoints in `cli/`, `scripts/` and `tests/`
 - `bash scripts/build-release.sh` — build `dist/releases/` with isolated production dependencies; output directory must be empty
-- `bin/php-ast-edit inspect --file <path> --line <n> --column <n>` — AST ancestry at a position
-- `bin/php-ast-edit apply --input edits.json` — guarded transaction; exit 1 retains edits when project checks fail
-- `bin/php-ast-edit rename --method Class::old --to new` — discover the declaration and run one guarded rename with project callers and checks
-- `bin/php-ast-edit validate --file <path>` — parse and host PHP lint; check explicit skip status for newer target syntax
-- `bin/php-ast-edit contexts --operation rename_variable` — the contract for one operation
-- `bin/php-ast-edit doctor` — canonical-mode setup diagnostics; ordinary edits support format preservation
-- `bin/php-ast-edit normalize` — optional canonical print plus declaration; width comes from `.editorconfig`
-- `bin/php-ast-edit format` — canonical print only
+- `cli/php-ast-edit inspect --file <path> --line <n> --column <n>` — AST ancestry at a position
+- `cli/php-ast-edit apply --input edits.json` — guarded transaction; exit 1 retains edits when project checks fail
+- `cli/php-ast-edit rename --method Class::old --to new` — discover the declaration and run one guarded rename with project callers and checks
+- `cli/php-ast-edit validate --file <path>` — parse and host PHP lint; check explicit skip status for newer target syntax
+- `cli/php-ast-edit contexts --operation rename_variable` — the contract for one operation
+- `cli/php-ast-edit doctor` — canonical-mode setup diagnostics; ordinary edits support format preservation
+- `cli/php-ast-edit normalize` — optional canonical print plus declaration; width comes from `.editorconfig`
+- `cli/php-ast-edit format` — canonical print only
 - `bash docs/quickstart.sh` — the documented first edit, checked at runtime
 - `python3 benchmarks/agent_benchmark.py self-test` — task oracles and imported evidence validation; no model calls
 - `php tests/matrix.php` — grammar and operation coverage matrix on its own
@@ -95,7 +95,7 @@ PHP CLI plus Agent Skill for AST-native PHP source mutations.
 
 ## Rules
 
-1. **Any creation, modification, replacement, deletion or movement of PHP syntax goes through `bin/php-ast-edit`** — never `sed`, regex, raw string replacement, `apply_patch`, or writing a `.php` file directly. Never fall back to text mutation when an AST operation looks unsupported: the primitives (`replace_node`, `delete_node`, `insert_into`, `replace_child`, `delete_child`, `move_node`) plus the `parseAs` contexts reach every construct, and `mode: create` / `mode: delete` cover the file lifecycle. This repository's own source is subject to the rule it ships. `hooks/php-ast-only.py` enforces it before the write for harnesses that support `PreToolUse`.
+1. **Any creation, modification, replacement, deletion or movement of PHP syntax goes through `cli/php-ast-edit`** — never `sed`, regex, raw string replacement, `apply_patch`, or writing a `.php` file directly. Never fall back to text mutation when an AST operation looks unsupported: the primitives (`replace_node`, `delete_node`, `insert_into`, `replace_child`, `delete_child`, `move_node`) plus the `parseAs` contexts reach every construct, and `mode: create` / `mode: delete` cover the file lifecycle. This repository's own source is subject to the rule it ships. `hooks/php-ast-only.py` enforces it before the write for harnesses that support `PreToolUse`.
    Automated tests and benchmarks may create, reset, or patch disposable fixtures in a temporary directory, including deliberately invalid PHP and contextual-patch baselines. This exception never permits text edits to tracked PHP implementation or test source. It makes parser failures and fair alternative-tool comparisons testable.
 2. **`plugin.json` at the repo root is the source of truth.** After changing it, regenerate the Claude manifest — never hand-edit `.claude-plugin/plugin.json`.
 3. **`composer.json` `name` must equal the GitHub repository name** (`netresearch/php-ast-edit-skill`); the skill validator fails otherwise.
@@ -105,7 +105,7 @@ PHP CLI plus Agent Skill for AST-native PHP source mutations.
 6. **Bump the version only in a PR, tag only after that PR merges.**
 7. **Every `references/*.md` stays reachable from `SKILL.md`** — orphaned reference files fail the audit.
 8. **`SKILL.md` body stays under 500 lines** (warning past 300) — the limit `skill-repo-skill`'s `validate-skill.sh` actually enforces; detail belongs in `references/`.
-9. **A `doctor` observation that no run of this tool can fix goes beside the findings, never among them.** `status` answers one question — is this repository set up for the contract — and every entry in `findings` flips it to `warn`. Something the repository cannot change by running `normalize`, `format` or `apply` is therefore a field of its own with its own advice, the way `resolver` and `overWidth` are. Reported as a finding it would call a correctly-prepared repository unprepared: this repository itself carries hundreds of lines over its own declared width — run `bin/php-ast-edit doctor --path .` for today's count — and is `ready`, which is the truth. The rule is easy to break because a finding is the obvious place to put something worth saying — an earlier draft of `overWidth` did exactly that and flipped a fixture from `ready` to `warn`; `tests/formatting.php` catches it.
+9. **A `doctor` observation that no run of this tool can fix goes beside the findings, never among them.** `status` answers one question — is this repository set up for the contract — and every entry in `findings` flips it to `warn`. Something the repository cannot change by running `normalize`, `format` or `apply` is therefore a field of its own with its own advice, the way `resolver` and `overWidth` are. Reported as a finding it would call a correctly-prepared repository unprepared: this repository itself carries hundreds of lines over its own declared width — run `cli/php-ast-edit doctor --path .` for today's count — and is `ready`, which is the truth. The rule is easy to break because a finding is the obvious place to put something worth saying — an earlier draft of `overWidth` did exactly that and flipped a fixture from `ready` to `warn`; `tests/formatting.php` catches it.
 
 ## CI
 

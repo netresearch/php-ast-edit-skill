@@ -12,7 +12,7 @@ It needs Python 3.11+, POSIX file locking, PHP 8.2+, and a source runtime contai
 the engine and its Composer dependencies. Put this directory on `PATH` and set:
 
 ```bash
-export PHP_AST_EDIT_BIN=/absolute/runtime/bin/php-ast-edit
+export PHP_AST_EDIT_BIN=/absolute/runtime/cli/php-ast-edit
 export PHP_AST_AGENT_STATE_DIR=/absolute/run-evidence/adapter-state
 ```
 

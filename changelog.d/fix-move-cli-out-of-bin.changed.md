@@ -1,0 +1,1 @@
+- The repository has no top-level `bin/` directory any more. The claude.ai organization marketplace import skipped the plugin because of that directory. Claude Code puts a plugin's `bin/` on `PATH`, but a plugin install has no `vendor/`, so that executable could not run any parsing command there.
