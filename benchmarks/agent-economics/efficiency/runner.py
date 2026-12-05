@@ -245,6 +245,37 @@ def archive(source, commit, paths, destination):
     temporary.unlink()
 
 
+def entry_directory(source, commit):
+    """Name the directory that holds the CLI entry point at commit."""
+
+    def present(path):
+        # The local operator selects the checkout and commit.
+        return (
+            subprocess.run(  # NOSONAR(S6350)
+                ["git", "cat-file", "-e", f"{commit}:{path}"],
+                check=False,
+                cwd=source,
+                capture_output=True,
+                timeout=30,
+                env=environment(),
+            ).returncode
+            == 0
+        )
+
+    # Revisions before the move to cli/ kept the entry point in bin/.
+    if present("bin/php-ast-edit") and not present("cli/php-ast-edit"):
+        return "bin"
+    return "cli"
+
+
+def archive_runtime(source, commit, runtime):
+    entry = entry_directory(source, commit)
+    archive(source, commit, ["src", entry, "skills/php-structured-edit"], runtime)
+    if entry != "cli":
+        # One runtime layout for both; the entry point resolves src/ one level up either way.
+        (runtime / entry).rename(runtime / "cli")
+
+
 def snapshot(args, base):
     source = args.source.resolve()
     commit = checked(["git", "rev-parse", args.source_ref], source).strip()
@@ -254,7 +285,7 @@ def snapshot(args, base):
         "Commit the experiment before executable preparation",
     )
     runtime, controller = base / "runtime", base / "controller"
-    archive(source, commit, ["src", "cli", "skills/php-structured-edit"], runtime)
+    archive_runtime(source, commit, runtime)
     archive(
         source,
         commit,
