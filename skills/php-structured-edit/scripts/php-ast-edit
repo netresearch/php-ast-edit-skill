@@ -4,7 +4,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_BIN="$(cd "$SCRIPT_DIR/../../.." 2>/dev/null && pwd)/bin/php-ast-edit"
+REPO_BIN="$(cd "$SCRIPT_DIR/../../.." 2>/dev/null && pwd)/cli/php-ast-edit"
 
 # Release archives carry their matching engine, independent of the caller's PATH.
 if [ -f "$SCRIPT_DIR/php-ast-edit.phar" ]; then

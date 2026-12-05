@@ -39,7 +39,7 @@ $phar = new Phar($target);
 $phar->startBuffering();
 $phar->setSignatureAlgorithm(Phar::SHA256);
 
-foreach (['bin', 'src', 'vendor'] as $directory) {
+foreach (['cli', 'src', 'vendor'] as $directory) {
     $base = $root . '/' . $directory;
     $iterator = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS),
@@ -65,7 +65,7 @@ $stub = <<<'PHP'
 #!/usr/bin/env php
 <?php
 Phar::mapPhar('php-ast-edit.phar');
-require 'phar://php-ast-edit.phar/bin/php-ast-edit';
+require 'phar://php-ast-edit.phar/cli/php-ast-edit';
 __HALT_COMPILER();
 PHP;
 $phar->setStub($stub);

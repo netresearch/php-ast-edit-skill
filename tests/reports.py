@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ENGINE = ROOT / "bin/php-ast-edit"
+ENGINE = ROOT / "cli/php-ast-edit"
 
 
 class ReportTests(unittest.TestCase):

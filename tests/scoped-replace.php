@@ -307,7 +307,7 @@ exec(
             'escapeshellarg',
             [
                 PHP_BINARY,
-                dirname(__DIR__) . '/bin/php-ast-edit',
+                dirname(__DIR__) . '/cli/php-ast-edit',
                 'apply',
                 '--file',
                 $flagPath,
@@ -403,7 +403,7 @@ $stdinDocument = json_encode(
     ],
 );
 $process = proc_open(
-    [PHP_BINARY, dirname(__DIR__) . '/bin/php-ast-edit', 'apply', '--input', '/dev/stdin'],
+    [PHP_BINARY, dirname(__DIR__) . '/cli/php-ast-edit', 'apply', '--input', '/dev/stdin'],
     [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
     $pipes,
 );
@@ -472,7 +472,7 @@ $flagRun = static function (array $extra) use ($flagDocPath): int {
                 array_merge(
                     [
                         PHP_BINARY,
-                        dirname(__DIR__) . '/bin/php-ast-edit',
+                        dirname(__DIR__) . '/cli/php-ast-edit',
                         'apply',
                         '--file',
                         $flagDocPath,
@@ -501,7 +501,7 @@ scopedCheck(
 
 // The catalogue answers for a synonym the way apply does.
 exec(
-    escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/bin/php-ast-edit') . ' contexts --operation update_docblock 2>&1',
+    escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/cli/php-ast-edit') . ' contexts --operation update_docblock 2>&1',
     $contextsOutput,
     $contextsStatus,
 );

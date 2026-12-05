@@ -19,7 +19,7 @@ fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-run_cli() { php "$ROOT/bin/php-ast-edit" "$@"; }
+run_cli() { php "$ROOT/cli/php-ast-edit" "$@"; }
 BIN=run_cli
 fail=0
 
@@ -321,7 +321,7 @@ expect "rename accepts an absolute positional path after its options" "1" \
   "$(grep -c "$RENAME_METHOD" "$RENAMEDIR/after-flags/F.php")"
 
 rename_fixture "$RENAMEDIR/dot"
-(cd "$RENAMEDIR/dot" && "$ROOT/bin/php-ast-edit" rename --method F::run --to execute . > /dev/null)
+(cd "$RENAMEDIR/dot" && "$ROOT/cli/php-ast-edit" rename --method F::run --to execute . > /dev/null)
 expect "rename accepts the recorded dot path form" "1" \
   "$(grep -c "$RENAME_METHOD" "$RENAMEDIR/dot/F.php")"
 
@@ -382,7 +382,7 @@ expect "and does not select the second path" "$other_before" \
 rename_fixture "$RENAMEDIR/empty"
 empty_before="$(sha256sum "$RENAMEDIR/empty/F.php")"
 set +e
-(cd "$RENAMEDIR/empty" && "$ROOT/bin/php-ast-edit" rename "" --method F::run --to execute \
+(cd "$RENAMEDIR/empty" && "$ROOT/cli/php-ast-edit" rename "" --method F::run --to execute \
   > /dev/null 2> "$RENAMEDIR/empty.err")
 empty_code=$?
 set -e
@@ -391,7 +391,7 @@ expect "and writes nothing for an empty path" "$empty_before" \
   "$(sha256sum "$RENAMEDIR/empty/F.php")"
 
 rename_fixture "$RENAMEDIR/0"
-(cd "$RENAMEDIR" && "$ROOT/bin/php-ast-edit" rename 0 --method F::run --to execute > /dev/null)
+(cd "$RENAMEDIR" && "$ROOT/cli/php-ast-edit" rename 0 --method F::run --to execute > /dev/null)
 expect "rename preserves a relative positional path named zero" "1" \
   "$(grep -c "$RENAME_METHOD" "$RENAMEDIR/0/F.php")"
 
@@ -399,7 +399,7 @@ rename_fixture "$RENAMEDIR/dot-root"
 dot_before="$(sha256sum "$RENAMEDIR/dot-root/F.php")"
 mkdir -p "$RENAMEDIR/dot-root/src"
 set +e
-(cd "$RENAMEDIR/dot-root/src" && "$ROOT/bin/php-ast-edit" rename --method F::run --to execute . \
+(cd "$RENAMEDIR/dot-root/src" && "$ROOT/cli/php-ast-edit" rename --method F::run --to execute . \
   > /dev/null 2> "$RENAMEDIR/dot-root/dot.err")
 dot_code=$?
 set -e

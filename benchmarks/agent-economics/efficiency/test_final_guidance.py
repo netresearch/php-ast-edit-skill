@@ -182,7 +182,7 @@ class FinalGuidanceTests(unittest.TestCase):
                 for name in inherited:
                     self.assertNotIn(name, env)
                 self.assertEqual(
-                    env["PHP_AST_EDIT_BIN"], str(self.base / "runtime/bin/php-ast-edit")
+                    env["PHP_AST_EDIT_BIN"], str(self.base / "runtime/cli/php-ast-edit")
                 )
                 self.assertEqual(env["PHP_AST_REAL_BIN"], env["PHP_AST_EDIT_BIN"])
             for name, value in inherited.items():

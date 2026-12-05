@@ -16,11 +16,11 @@ limitations; a release published after those repairs carries the bundled assets.
 git clone https://github.com/lufox-digital/php-ast-edit-skill.git
 cd php-ast-edit-skill
 composer install --no-interaction
-bin/php-ast-edit help
+cli/php-ast-edit help
 bash docs/quickstart.sh
 ```
 
-`bin/php-ast-edit` is the package's own binary. A root checkout does not install its own
+`cli/php-ast-edit` is the package's own binary. A root checkout does not install its own
 binary into `vendor/bin/`. `help` alone is not an engine test; the quickstart exercises
 creation, selectors, batching, and runtime behavior.
 
@@ -139,7 +139,7 @@ for the current installation command. No unverified plugin identifier is assumed
 
 | Symptom | Resolution |
 | --- | --- |
-| `vendor/bin/php-ast-edit` missing in a clone | Run `bin/php-ast-edit` from the checkout |
+| `vendor/bin/php-ast-edit` missing in a clone | Run `cli/php-ast-edit` from the checkout |
 | Parser missing after skill installation | Install the engine or choose an archive with its bundled PHAR |
 | Consumer binary cannot autoload the parser | Upgrade from historical v0.7.0 to a version with Composer proxy support |
 | `normalize --width` rejected | Declare `max_line_length` in `.editorconfig`, then run `normalize` |

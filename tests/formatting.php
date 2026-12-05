@@ -1069,7 +1069,7 @@ file_put_contents($dir . '/sub/a.php', "<?php\nclass  Foo{}\n");
 $app = static function (array $argv) use ($dir): array {
     $out = [];
     exec(
-        escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/bin/php-ast-edit') . ' ' . implode(' ', array_map('escapeshellarg', $argv)) . ' 2>/dev/null',
+        escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/cli/php-ast-edit') . ' ' . implode(' ', array_map('escapeshellarg', $argv)) . ' 2>/dev/null',
         $out,
     );
 
@@ -1186,7 +1186,7 @@ file_put_contents($dir . '/composer.json', "{}\n");
 file_put_contents($dir . '/a.php', "<?php\nclass  Foo{}\n");
 $out = [];
 exec(
-    escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/bin/php-ast-edit') . ' normalize --path ' . escapeshellarg($dir) . ' 2>/dev/null',
+    escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/cli/php-ast-edit') . ' normalize --path ' . escapeshellarg($dir) . ' 2>/dev/null',
     $out,
 );
 $report = json_decode(implode("\n", $out), true) ?? [];

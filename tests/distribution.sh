@@ -11,15 +11,15 @@ trap 'rm -rf "$WORK"' EXIT
 # Refuse source symlinks before dependency resolution, using only a disposable checkout.
 GUARD_SOURCE="$WORK/guard-source"
 GUARD_EXTERNAL="$WORK/guard-external"
-mkdir -p "$GUARD_SOURCE/"{scripts,.claude-plugin,src/nested/deeper,bin} "$GUARD_EXTERNAL" "$WORK/guard-tools"
+mkdir -p "$GUARD_SOURCE/"{scripts,.claude-plugin,src/nested/deeper,cli} "$GUARD_EXTERNAL" "$WORK/guard-tools"
 cp "$ROOT/scripts/build-release.sh" "$ROOT/scripts/build-phar.php" "$GUARD_SOURCE/scripts/"
 cp "$ROOT/plugin.json" "$ROOT/composer.json" "$ROOT/LICENSE-MIT" "$ROOT/LICENSE-CC-BY-SA-4.0" "$GUARD_SOURCE/"
 cp "$ROOT/.claude-plugin/plugin.json" "$GUARD_SOURCE/.claude-plugin/"
 printf '%s\n' 'tracked source' > "$GUARD_SOURCE/src/nested/deeper/source.txt"
-printf '%s\n' 'tracked executable' > "$GUARD_SOURCE/bin/source.txt"
+printf '%s\n' 'tracked executable' > "$GUARD_SOURCE/cli/source.txt"
 git -C "$GUARD_SOURCE" init --quiet
 git -C "$GUARD_SOURCE" add .
-cp -R "$GUARD_SOURCE/src" "$GUARD_SOURCE/bin" "$GUARD_EXTERNAL/"
+cp -R "$GUARD_SOURCE/src" "$GUARD_SOURCE/cli" "$GUARD_EXTERNAL/"
 cat > "$WORK/guard-tools/composer" <<'SH'
 #!/bin/sh
 touch "$GUARD_COMPOSER_MARKER"
@@ -27,7 +27,7 @@ echo 'Source symlink reached Composer' >&2
 exit 90
 SH
 chmod +x "$WORK/guard-tools/composer"
-for component in src/nested src bin src/nested/deeper/source.txt; do
+for component in src/nested src cli src/nested/deeper/source.txt; do
   mv "$GUARD_SOURCE/$component" "$WORK/guard-original"
   ln -s "$GUARD_EXTERNAL/$component" "$GUARD_SOURCE/$component"
   status=0
@@ -66,7 +66,7 @@ smoke() {
 
 # Stage exactly the shipped source, with no accidentally inherited root vendor tree.
 mkdir -p "$WORK/source"
-cp -R "$ROOT/bin" "$ROOT/src" "$ROOT/skills" "$WORK/source/"
+cp -R "$ROOT/cli" "$ROOT/src" "$ROOT/skills" "$WORK/source/"
 cp "$ROOT/composer.json" "$ROOT/LICENSE-MIT" "$ROOT/LICENSE-CC-BY-SA-4.0" "$WORK/source/"
 mkdir -p "$WORK/consumer"
 jq -n --arg source "$WORK/source" '{
@@ -105,7 +105,7 @@ composer install --working-dir="$WORK/vcs-consumer" --no-dev --no-plugins --no-s
 smoke composer-vcs php "$WORK/vcs-consumer/vendor/bin/php-ast-edit"
 
 composer install --working-dir="$WORK/source" --no-dev --no-plugins --no-scripts --no-interaction --no-progress --quiet
-smoke clone php "$WORK/source/bin/php-ast-edit"
+smoke clone php "$WORK/source/cli/php-ast-edit"
 smoke clone-wrapper bash "$WORK/source/skills/php-structured-edit/scripts/php-ast-edit"
 
 # A standalone wrapper on PATH must fail promptly if its engine is absent.
@@ -136,7 +136,7 @@ else
   git -C "$BUILD_SOURCE" init --quiet
   git -C "$BUILD_SOURCE" add .
   printf '%s\n' 'untracked distribution sentinel' > "$BUILD_SOURCE/src/distribution-untracked.txt"
-  printf '%s\n' 'untracked distribution sentinel' > "$BUILD_SOURCE/bin/distribution-untracked.txt"
+  printf '%s\n' 'untracked distribution sentinel' > "$BUILD_SOURCE/cli/distribution-untracked.txt"
   bash "$BUILD_SOURCE/scripts/build-release.sh" "$VERSION" "$RELEASES"
 fi
 (cd "$RELEASES" && sha256sum --check SHA256SUMS.txt)

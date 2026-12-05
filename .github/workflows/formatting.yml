@@ -43,7 +43,7 @@ jobs:
       # the formatter accepts shapes the printer would not produce. Run both, then let the
       # clean tree be the assertion.
       - name: Print canonically
-        run: php bin/php-ast-edit format --path .
+        run: php cli/php-ast-edit format --path .
 
       - name: Apply the project's formatting rules
         run: php vendor/bin/php-cs-fixer fix

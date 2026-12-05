@@ -262,7 +262,7 @@ def benchmark(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bin", default=str(ROOT / "bin/php-ast-edit"))
+    parser.add_argument("--bin", default=str(ROOT / "cli/php-ast-edit"))
     parser.add_argument("--php", default="php")
     parser.add_argument("--repetitions", type=int, default=30)
     parser.add_argument("--warmups", type=int, default=2)

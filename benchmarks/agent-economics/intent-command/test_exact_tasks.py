@@ -14,7 +14,7 @@ import exact_tasks
 import test_tasks as base
 
 ARTIFACT = Path(
-    os.environ.get("PHP_AST_PILOT_ARTIFACT", str(base.ROOT / "bin/php-ast-edit"))
+    os.environ.get("PHP_AST_PILOT_ARTIFACT", str(base.ROOT / "cli/php-ast-edit"))
 )
 
 

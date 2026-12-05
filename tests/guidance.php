@@ -216,7 +216,7 @@ guidanceCheck(
     ),
 );
 $mocksFlag = shell_exec(
-    escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/bin/php-ast-edit') . ' apply --file x.php --select method:A::b --op set_name --value x --mocks 2>&1',
+    escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/cli/php-ast-edit') . ' apply --file x.php --select method:A::b --op set_name --value x --mocks 2>&1',
 ) ?? '';
 guidanceCheck(
     '--mocks is refused outside rename_method',
@@ -225,7 +225,7 @@ guidanceCheck(
 
 foreach (['--op set_string --value x --declaration-only', '--op set_name --value x --declaration-only=false'] as $flags) {
     $misplaced = shell_exec(
-        escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/bin/php-ast-edit') . ' apply --file x.php --select method:A::b ' . $flags . ' 2>&1',
+        escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/cli/php-ast-edit') . ' apply --file x.php --select method:A::b ' . $flags . ' 2>&1',
     ) ?? '';
     guidanceCheck(
         '--declaration-only is refused outside a valueless set_name: ' . $flags,
@@ -247,7 +247,7 @@ guidanceCheck(
 // The two apply forms are alternatives. Mixing them used to report that the flag form
 // requires --op, which is true and answers nothing: the caller had a whole document and
 // did not want the flag form at all.
-$engine = dirname(__DIR__) . '/bin/php-ast-edit';
+$engine = dirname(__DIR__) . '/cli/php-ast-edit';
 $mixed = shell_exec(
     escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($engine) . ' apply --input /dev/null --file x.php 2>&1',
 ) ?? '';

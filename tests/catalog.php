@@ -66,7 +66,7 @@ foreach (array_keys($arguments) as $operation) {
 }
 $catalog = json_decode(
     (string) shell_exec(
-        escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/bin/php-ast-edit') . ' contexts',
+        escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/cli/php-ast-edit') . ' contexts',
     ),
     true,
 );

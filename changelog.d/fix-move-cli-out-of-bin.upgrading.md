@@ -1,0 +1,1 @@
+- The command-line entry point moved from `bin/php-ast-edit` to `cli/php-ast-edit`. A source checkout calls `cli/php-ast-edit`; Composer still installs `vendor/bin/php-ast-edit`, and the release PHAR and the skill wrapper resolve the new path. The release runtime archive carries `runtime/cli/` instead of `runtime/bin/`.

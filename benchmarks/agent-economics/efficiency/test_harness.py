@@ -25,6 +25,55 @@ class SnapshotReached(Exception):
     pass
 
 
+class RuntimeLayoutTests(unittest.TestCase):
+    def commit_fixture(self, root, entry):
+        for path in (
+            f"{entry}/php-ast-edit",
+            "src/Fixture.php",
+            "skills/php-structured-edit/SKILL.md",
+        ):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text(f"{path}\n")
+        git = [
+            "git",
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "core.hooksPath=/dev/null",
+        ]
+        for command in (
+            ["init", "--quiet"],
+            ["add", "."],
+            ["commit", "--quiet", "-m", "fixture"],
+        ):
+            runner.subprocess.run(
+                [*git, *command], cwd=root, check=True, capture_output=True
+            )
+        return runner.checked(["git", "rev-parse", "HEAD"], root).strip()
+
+    def test_runtime_carries_cli_for_both_source_layouts(self):
+        for entry in ("cli", "bin"):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as directory:
+                source, runtime = (
+                    Path(directory) / "source",
+                    Path(directory) / "runtime",
+                )
+                source.mkdir()
+                commit = self.commit_fixture(source, entry)
+                self.assertEqual(runner.entry_directory(source, commit), entry)
+                runner.archive_runtime(source, commit, runtime)
+                self.assertEqual(
+                    (runtime / "cli/php-ast-edit").read_text(),
+                    f"{entry}/php-ast-edit\n",
+                )
+                self.assertFalse((runtime / "bin").exists())
+                self.assertTrue((runtime / "src/Fixture.php").is_file())
+
+
 class CampaignDirectoryTests(unittest.TestCase):
     def test_missing_context_helper_is_rejected_only_for_review_arms(self):
         for arm in (*runner.REVIEW_CONTEXT_ARMS, "contextual_patch"):

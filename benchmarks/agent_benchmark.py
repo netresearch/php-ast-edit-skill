@@ -784,7 +784,7 @@ def self_test(binary):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bin", type=Path, default=ROOT / "bin/php-ast-edit")
+    parser.add_argument("--bin", type=Path, default=ROOT / "cli/php-ast-edit")
     subs = parser.add_subparsers(dest="command", required=True)
     for command in ("prepare", "grade"):
         sub = subs.add_parser(command)

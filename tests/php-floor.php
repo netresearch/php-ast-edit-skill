@@ -42,7 +42,7 @@ if (!is_string($constraint) || preg_match('/(\d+)\.(\d+)/', $constraint, $m) !==
 }
 $floor = PhpVersion::fromString($m[1] . '.' . $m[2]);
 $newest = PhpVersion::getNewestSupported();
-$paths = [$root . '/src', $root . '/bin/php-ast-edit', $root . '/scripts', $root . '/tests'];
+$paths = [$root . '/src', $root . '/cli/php-ast-edit', $root . '/scripts', $root . '/tests'];
 $files = [];
 
 foreach ($paths as $path) {

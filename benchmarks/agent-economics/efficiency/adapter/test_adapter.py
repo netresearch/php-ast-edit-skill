@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ENGINE = Path(os.environ.get("PHP_AST_EDIT_BIN", HERE.parents[3] / "bin/php-ast-edit"))
+ENGINE = Path(os.environ.get("PHP_AST_EDIT_BIN", HERE.parents[3] / "cli/php-ast-edit"))
 SOURCE = """<?php
 namespace Example;
 use RuntimeException as Problem;
@@ -391,7 +391,7 @@ class AdapterTests(unittest.TestCase):
 
     def test_read_helper_failure_is_wrapped_as_a_json_error(self):
         self.env["PHP_AST_EDIT_BIN"] = str(
-            self.work / "missing-runtime/bin/php-ast-edit"
+            self.work / "missing-runtime/cli/php-ast-edit"
         )
         result = self.call("read", "--files", "First.php", "--mode", "full", status=2)
         self.assertFalse(result["ok"])
